@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sub Penthouse Corner Unit · Yorkville</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body>
+<svg style="display:none"><symbol id="cube" viewBox="0 0 24 24"><path d="M12 2 22 7.5V17L12 22 2 17V7.5ZM2 7.5 12 13 22 7.5M12 13V22M7 5 17 10"/></symbol></svg>
+<header><nav><strong><svg viewBox="0 0 32 32"><path d="M2 27V13L12 7v20L22 21V3L12 9M22 9l8 5v13l-8-5"/></svg>Yorkville</strong><span>Toronto, Canada</span><button id="save">♡ &nbsp; Save</button></nav></header>
+<main>
+<h1>Sub Penthouse Corner Unit <span>|</span> Panoramic City Views</h1>
+<div class="details"><b>★ 4.99</b><span>155 Yorkville Ave #3104, Toronto</span><span>2 bedrooms · 2 beds · 1 bath</span></div>
+<div id="gallery">
+<button id="explore"><svg><use href="#cube"/></svg> Explore the 3D Experience</button>
+<button id="all">⠿ &nbsp; Show all photos</button>
+</div>
+<h2>Entire condo in Yorkville</h2>
+<p>Skyline dining nook &nbsp; · &nbsp; Dedicated workspace &nbsp; · &nbsp; Gym and lobby</p>
+<p class="note">Bedroom 2 is an open den with a king sofa bed. The 3D tour shows an approximate layout based on the floor plan and photos.</p>
+</main>
+<dialog><button id="closePhoto" aria-label="Close photos">✕</button><img id="photo" alt=""><footer><button id="prev" aria-label="Previous photo">←</button><span id="count"></span><button id="next" aria-label="Next photo">→</button></footer></dialog>
+<section id="tour" hidden>
+<div id="pins"></div>
+<div class="top"><button id="back">‹ &nbsp; Listing</button><div id="times"><button>Day</button><button>Sunset</button><button>Night</button></div><button id="mode"><svg><use href="#cube"/></svg><span>Dollhouse</span></button></div>
+<div id="map"><img src="photos/17-floor-plan.png" alt="Floor plan"><i></i></div>
+<article hidden><img alt=""><button id="dismiss" aria-label="Close room details">✕</button><div><small></small><h3></h3><p></p></div></article>
+<div id="rooms" hidden></div>
+<div class="bottom"><div id="help"></div><div class="dock"><button id="list">☰ &nbsp; Rooms</button><button id="guide">▶ &nbsp; Guided tour</button><button id="move" aria-label="Hold to walk forward">↑</button></div></div>
+<div id="status">Preparing the apartment…</div>
+</section>
+<script type="module" src="src/app.js"></script>
+</body></html>
