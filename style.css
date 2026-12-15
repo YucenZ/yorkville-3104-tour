@@ -80,3 +80,4 @@ h3,article p{margin:3px 0}
 .bottom{width:95%}
 }
 .note{font-size:14px;margin:16px 0 36px;max-width:72ch}
+#tour.clean > :not(canvas):not(#status){display:none}

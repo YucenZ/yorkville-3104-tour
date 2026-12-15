@@ -1,3 +1,4 @@
+import {views,portrait} from './views.js'
 import * as T from 'three'
 import {PointerLockControls} from 'three/addons/controls/PointerLockControls.js'
 import {build} from './model.js'
@@ -6,6 +7,7 @@ const $=s=>document.querySelector(s), id=s=>$('#'+s)
 const photos=await (await fetch('photos/manifest.json')).json()
 const url=n=>'photos/'+photos[n-1].file
 const params=new URLSearchParams(location.search)
+let photo=Number(params.get('photo'))
 let current=1
 function show(n){
  current=(n+photos.length-1)%photos.length+1
@@ -43,10 +45,10 @@ const stops=[
  ['Dining nook',3,[410,590],[407,95,690]],
  ['Kitchen',8,[394,404],[245,109,488]],
  ['Bedroom 1',12,[709,625],[824,80,480]],
- ['Bedroom 2',22,[549,389],[621,77,265]],
+ ['Bedroom 2',22,[532,366],[684,72,301]],
  ['Bathroom',4,[356,191],[460,91,198]],
- ['Den',22,[468,381],[617,80,283]],
- ['Work desk',16,[492,562],[557,96,661]]
+ ['Den',22,[460,402],[645,90,307]],
+ ['Work desk',16,[492,562],[598,96,667]]
 ]
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'')
 const find=name=>stops.findIndex(([s])=>slug(s)===slug(name))
@@ -82,7 +84,8 @@ function open(){
  camera=new T.PerspectiveCamera(73,1,1,60000)
  camera.rotation.order='YXZ'
  controls=new PointerLockControls(camera,canvas)
- model=build(scene,renderer)
+ model=build(scene,renderer,photo)
+ if(params.get('clean')==='1')tour.classList.add('clean')
  stops.forEach(([name],i)=>{
   button('rooms',name,()=>visit(i))
   pins.push(button('pins',name,()=>visit(i)))
@@ -114,6 +117,10 @@ function open(){
  const start=Math.max(0,find(params.get('room')||''))
  pos.copy(vec(...stops[start][2]))
  camera.position.copy(pos);camera.lookAt(...stops[start][3])
+ if(views[photo]){
+  const [x,y,z,u,v,w]=views[photo]
+  camera.position.set(x,y,z);pos.copy(camera.position);camera.lookAt(u,v,w)
+ }
  setTime(params.get('time')||'day')
  mode(params.get('mode')==='orbit')
  resize()
@@ -126,6 +133,16 @@ function resize(){
  if(!camera)return
  camera.aspect=innerWidth/innerHeight
  camera.fov=orbit?43:innerWidth<650?85:73
+ if(views[photo]&&!orbit){
+  camera.fov=views[photo][6]
+  if(portrait(photo)&&tour.classList.contains('clean')){
+   camera.aspect=2/3
+   renderer.setSize(innerHeight*camera.aspect,innerHeight)
+   renderer.domElement.style.left=(innerWidth-innerHeight*camera.aspect)/2+'px'
+   camera.updateProjectionMatrix();return
+  }
+ }
+ renderer.domElement.style.left='0'
  camera.updateProjectionMatrix()
  renderer.setSize(innerWidth,innerHeight)
 }
@@ -206,6 +223,7 @@ function route(goal){
 }
 function visit(i,auto=false){
  if(orbit)mode(false)
+ photo=0;resize()
  if(!auto)stop()
  release();card.hidden=rooms.hidden=true
  const [name,n,p,target]=stops[i],goal=vec(...p)
@@ -269,7 +287,7 @@ function render(now){
  pins.forEach((b,i)=>{
   const p=new T.Vector3(...stops[i][3])
   if(i===2)p.x=285
-  if(i===7)p.set(591,99,625)
+  if(i===7)p.set(598,99,667)
   if(orbit){p.y=245;if(i===6)p.set(567,245,370)}
   const hidden=flight||controls.isLocked||!rooms.hidden||!card.hidden||(!orbit&&!visible(pos,p,5))
   p.project(camera)
@@ -278,4 +296,4 @@ function render(now){
   if(!b.hidden){used.push([x,y]);b.style.left=x+'px';b.style.top=y+'px'}
  })
 }
-if(['room','time','mode'].some(k=>params.has(k)))open()
+if(views[photo]||['room','time','mode'].some(k=>params.has(k)))open()
